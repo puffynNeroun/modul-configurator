@@ -3,6 +3,18 @@
 
 /* Touch targets without changing the desktop composition. */
 .touch-hint{display:none}.touch-input .mouse-hint{display:none}.touch-input .touch-hint{display:inline}.touch-input .view-controls button{min-width:44px;min-height:44px}.touch-input .segmented button,.touch-input .frame-options button,.touch-input .extra,.touch-input .secondary,.touch-input .text-button{min-height:44px}@media(max-width:700px){.touch-input .stage-bottom{gap:6px;flex-wrap:wrap}.touch-input .view-controls{max-width:100%}.touch-input .view-controls button{padding:5px 6px}}
+
+/* Keep the camera toolbar in a stable row regardless of material-label width.
+   The two rows also fit the 44px touch targets at the 320px minimum viewport. */
+@media(max-width:900px){
+  .stage-bottom,.touch-input .stage-bottom{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:6px}
+  .model-label{white-space:nowrap}
+}
+/* Touch controls require more horizontal space on tablet-sized split layouts. */
+@media(max-width:1050px){
+  .touch-input .stage-bottom{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:6px}
+  .touch-input .model-label{white-space:nowrap}
+}
 </style></head><body>
 <header class="nav"><a class="wordmark" href="#top" aria-label="MODUL home">modul<span>.</span></a><div class="nav-center">OBJECTS FOR EVERYDAY WORK <span> / </span> 01</div><button id="reset" class="text-button" type="button">Reset <span aria-hidden="true">↺</span></button></header>
 <main id="top"><div class="intro"><div><p class="eyebrow">THE WORKSPACE COLLECTION <span>—</span> 01</p><h1>Make room<br class="mobile-br"> for your work<span>.</span></h1></div><p class="intro-copy">A desk that adapts to you. Choose your materials, explore the model, and make it yours.</p></div>

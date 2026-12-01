@@ -1,1 +1,1 @@
-{"name":"modul-workspace-builder","private":true,"type":"module","version":"0.2.0","scripts":{"test":"node --test tests/config.test.js","dev":"python3 -m http.server 8080"}}
+{"name":"modul-workspace-builder","private":true,"type":"module","version":"0.3.0","scripts":{"test":"node --test tests/config.test.js","dev":"python3 -m http.server 8080"}}
