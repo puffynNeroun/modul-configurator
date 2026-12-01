@@ -1,4 +1,4 @@
-# MODUL / Workspace Builder — v0.1
+# MODUL / Workspace Builder — v0.2 (release candidate)
 
 Independent interactive portfolio concept, not a commercial store or client case. Prices and dimensions are illustrative. No checkout, authentication, network requests or paid services.
 
@@ -34,3 +34,10 @@ Independent interactive portfolio concept, not a commercial store or client case
 - HTTP navigation in container blocked by administrator policy; WebGL context unavailable there. Hardware WebGL branch, HTTP(S) sharing and persistence across reloads, touch gestures on actual phones, color contrast audit and GPU/CPU performance still need testing on user hardware. No public deployment yet.
 - The LED is modeled as an emissive-colored strip, not physically accurate bounced lighting. Desk geometry and material textures are procedural and not manufacturing specifications. Realistic PBR materials, anti-aliasing and refined lighting are v0.2 priorities; avoid shipping a custom general-purpose renderer as a production dependency.
 - Portfolio label: Independent Concept / Interactive Demo. No invented clients, orders, metrics or commercial claims.
+
+## v0.2 changes
+- Preserved the desktop design, geometry, pricing, offline architecture and camera elevation limits.
+- Shared pointer input for both renderers, with two-finger pinch zoom and per-pointer cancellation. Touch-aware hints and larger touch targets.
+- Explicit URL configuration now takes precedence even when localStorage throws.
+- 9 unit tests passed; original 3 browser smoke scenarios passed in Canvas fallback. `MODUL_CHROMIUM=/usr/bin/chromium python tests/touch.py` checks touch presets before gestures, pinch, orbit, touch target sizes and overflow at 390 and 320 px. A synthetic tap immediately after gestures was not consistently delivered by Chromium at 320 px; this is an open manual check, not a confirmed fix. Physical-phone testing, WebGL regression on user hardware, real HTTPS sharing and reload persistence remain release checks.
+- WebGL context-loss recovery is not implemented; reload restores the renderer if available. No infrastructure changes.

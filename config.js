@@ -4,3 +4,6 @@ export const widths=[120,140,160];export const defaults=Object.freeze({material:
 export function normalize(s){s=s&&typeof s==='object'?s:{};return {material:materials.some(m=>m.id===s.material)?s.material:defaults.material,width:widths.includes(Number(s.width))?Number(s.width):defaults.width,frame:frames.some(f=>f.id===s.frame)?s.frame:defaults.frame,drawer:s.drawer===true||s.drawer==='1',light:s.light===true||s.light==='1'}}
 export function price(s){s=normalize(s);return 349+materials.find(m=>m.id===s.material).premium+(s.width-120)*2+(s.drawer?79:0)+(s.light?49:0)}
 export function serialize(s){s=normalize(s);return new URLSearchParams({...s,drawer:s.drawer?'1':'0',light:s.light?'1':'0'}).toString()}
+
+// Explicit URL options take precedence, even when storage is unavailable.
+export function initialConfiguration(search,readStored){const q=new URLSearchParams(search);if(Object.keys(defaults).some(k=>q.has(k)))return normalize(Object.fromEntries(q));try{const raw=readStored();if(raw)return normalize(JSON.parse(raw))}catch{}return {...defaults}}

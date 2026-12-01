@@ -1,8 +1,8 @@
 import {createScene} from './scene.js';
-import {materials,frames,widths,defaults,normalize,price,serialize} from './config.js';
+import {materials,frames,widths,defaults,normalize,price,serialize,initialConfiguration} from './config.js';
 const $=s=>document.querySelector(s);
-let state={...defaults};
-try{const q=new URLSearchParams(location.search);const stored=localStorage.getItem('modul-config-v1');if(q.has('material')||q.has('width')||q.has('frame')||q.has('drawer')||q.has('light'))state=normalize(Object.fromEntries(q));else if(stored)state=normalize(JSON.parse(stored));}catch{}
+if(navigator.maxTouchPoints>0||matchMedia('(pointer: coarse)').matches)document.documentElement.classList.add('touch-input');
+let state=initialConfiguration(location.search,()=>localStorage.getItem('modul-config-v1'));
 const scene=createScene($('#scene'),$('#fallback'));
 function selectButtons(container,options,render,update){for(const option of options){const b=document.createElement('button');b.type='button';b.dataset.value=option.id;b.setAttribute('aria-pressed','false');render(b,option);b.addEventListener('click',()=>{update(option.id);renderState()});container.append(b)}}
 selectButtons($('#materials'),materials,(b,o)=>{b.className='material';const sw=document.createElement('span');sw.className='swatch'+(o.id==='white'?'':' wood');sw.style.setProperty('--swatch',o.swatch);const n=document.createElement('span');n.textContent=o.short;b.append(sw,n);b.setAttribute('aria-label',o.label);},v=>state.material=v);
