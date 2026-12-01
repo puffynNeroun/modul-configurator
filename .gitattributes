@@ -1,2 +1,8 @@
 * text=auto eol=lf
 *.png binary
+
+# Application source files
+/app.js -linguist-generated
+/config.js -linguist-generated
+/scene.js -linguist-generated
+/styles.css -linguist-generated
