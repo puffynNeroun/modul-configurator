@@ -1,0 +1,36 @@
+# MODUL / Workspace Builder — v0.1
+
+Independent interactive portfolio concept, not a commercial store or client case. Prices and dimensions are illustrative. No checkout, authentication, network requests or paid services.
+
+## Run
+- Open `MODUL.html` directly in a modern browser (standalone build with all code embedded).
+- For modular development: `python3 -m http.server 8080 --bind 127.0.0.1` from this directory, then open http://127.0.0.1:8080/.
+- Rebuild standalone: `python3 build-standalone.py`.
+- Unit tests: `npm test` (Node 18+; no dependencies).
+- Optional browser smoke: `python3 tests/browser.py` with Python Playwright and installed Chromium. Set `MODUL_CHROMIUM` to a system Chromium executable if needed. The test uses `page.set_content` on the standalone file; it does not test hosting or URL navigation.
+
+## Compact specification
+- Product: one parametric desk with a 70 cm depth, three widths (120/140/160 cm), three surfaces (walnut/oak/white), two frames (graphite/silver), two optional extras (drawer/LED strip).
+- 72 combinations. Single configuration state is shared by controls, geometry and pricing; invalid URL options are normalized.
+- Camera: orbit drag, scroll zoom, front/top/3D presets, keyboard controls; responsive layout 320 px and above.
+- Save: actual downloadable JSON specification; copy JSON when local, share URL when served over HTTP(S). Local storage is best effort; browser restrictions are handled gracefully.
+- Design: industrial editorial typography, warm paper and pale olive studio canvas, graphite text, one muted green accent. No stock images, copied commercial assets, gratuitous glass effects, gradients on cards or fake checkout.
+
+## Architecture
+`config.js` pure catalog, validation and pricing; `scene.js` procedural rounded meshes, camera, WebGL renderer and Canvas software fallback with depth buffer; `app.js` state, UI, persistence and export; `styles.css` responsive visual system; `index.html` semantic structure. No external runtime dependencies. WebGL and software share the same geometry. The software renderer is a prototype, not a production 3D engine.
+
+## Research and implementation decisions (2026-12-01)
+- UPLIFT Desk: https://www.upliftdesk.com/custom-laminate-4-leg-standing-desk/ — desk sizes, finishes and accessories. Use immediate option feedback, not their assets/layout.
+- USM: https://www.usm.com/en-uk/how-to-buy/configurator — model-first modular planning, modification and handoff. Adopt a dedicated model area and export.
+- Tylko: https://dstm-nuxt.public.cloud.tylko.com/en-pl/faq/articles/shelves/what-is-the-configurator — dimension/material selection. Keep controls grouped by decision type.
+- Three.js, MIT: https://github.com/mrdoob/three.js and https://threejs.org/docs/pages/OrbitControls — selected candidate for production 3D renderer. Use OrbitControls and standard materials, not a custom engine long term.
+- React Three Fiber and Drei, MIT: https://github.com/pmndrs/react-three-fiber and https://github.com/pmndrs/drei — alternative when React component composition provides clear benefit. Not needed for this small prototype. Verify matching versions and lockfile on the workstation before installing.
+- Actual implementation uses native JS instead of React/Vite/Three because package registry DNS is unavailable in the test container. No third-party source or assets copied. No AWCTL changes.
+
+## QA results and known limitations
+- 7 unit tests passed, including all 72 valid combinations, URL serialization and validation.
+- Real Chromium at 1440×1000, 390×844, 320×800: all browser smoke scenarios passed. Actual renderer was Canvas software fallback; it is interactive 3D geometry with a per-pixel depth buffer, not an image. Initial rendering artifact (occluded frame showing through top) fixed. Actual screenshots in `qa/`.
+- Verified option controls, prices, geometry changes, camera presets/keyboard, JSON download, copy fallback, reset, no horizontal overflow or page errors.
+- HTTP navigation in container blocked by administrator policy; WebGL context unavailable there. Hardware WebGL branch, HTTP(S) sharing and persistence across reloads, touch gestures on actual phones, color contrast audit and GPU/CPU performance still need testing on user hardware. No public deployment yet.
+- The LED is modeled as an emissive-colored strip, not physically accurate bounced lighting. Desk geometry and material textures are procedural and not manufacturing specifications. Realistic PBR materials, anti-aliasing and refined lighting are v0.2 priorities; avoid shipping a custom general-purpose renderer as a production dependency.
+- Portfolio label: Independent Concept / Interactive Demo. No invented clients, orders, metrics or commercial claims.
