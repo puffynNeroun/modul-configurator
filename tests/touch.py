@@ -2,6 +2,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 import os
 ROOT=Path(__file__).resolve().parents[1]
+(ROOT/'qa').mkdir(exist_ok=True)
 with sync_playwright() as p:
     opts={'headless':True}
     if os.environ.get('MODUL_CHROMIUM'): opts['executable_path']=os.environ['MODUL_CHROMIUM']
@@ -9,7 +10,7 @@ with sync_playwright() as p:
     for w,h in [(390,844),(320,800)]:
         page=browser.new_page(viewport={'width':w,'height':h},device_scale_factor=1,is_mobile=True,has_touch=True)
         errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-        page.set_content((ROOT/'MODUL.html').read_text());page.wait_for_timeout(350)
+        page.set_content((ROOT/'dist'/'index.html').read_text(encoding='utf-8'));page.wait_for_timeout(350)
         assert page.locator('.touch-hint').is_visible() and page.locator('.mouse-hint').is_hidden()
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         canvas=page.locator('#scene'); r=canvas.bounding_box(); x=r['x']+r['width']/2;y=r['y']+r['height']/2

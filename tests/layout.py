@@ -3,7 +3,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 import os
 ROOT=Path(__file__).resolve().parents[1]
-html=(ROOT/'MODUL.html').read_text()
+html=(ROOT/'dist'/'index.html').read_text(encoding='utf-8')
+(ROOT/'qa').mkdir(exist_ok=True)
 with sync_playwright() as p:
     opts={'headless':True}
     if os.environ.get('MODUL_CHROMIUM'): opts['executable_path']=os.environ['MODUL_CHROMIUM']

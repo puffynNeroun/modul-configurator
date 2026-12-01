@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 import json, os
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'qa'; OUT.mkdir(exist_ok=True)
-html=(ROOT/'MODUL.html').read_text()
+html=(ROOT/'dist'/'index.html').read_text(encoding='utf-8')
 with sync_playwright() as p:
     opts={'headless':True}
     if os.environ.get('MODUL_CHROMIUM'): opts['executable_path']=os.environ['MODUL_CHROMIUM']
@@ -29,7 +29,7 @@ with sync_playwright() as p:
         page.locator('[data-view=angle]').click();page.wait_for_timeout(250);updated=page.locator('#scene').screenshot();assert updated!=initial
         if w==1440: page.screenshot(path=str(OUT/'configured-1440.png'),full_page=True)
         with page.expect_download(timeout=5000) as info: page.locator('#save').click()
-        assert json.loads(Path(info.value.path()).read_text())['totalUSD']==607
+        assert json.loads(Path(info.value.path()).read_text(encoding='utf-8'))['totalUSD']==607
         page.locator('#share').click();page.wait_for_timeout(100)
         assert page.locator('#feedback').inner_text()=='Configuration copied.' or '"totalUSD":607' in page.locator('#feedback input').input_value()
         page.locator('#reset').click();assert page.locator('#price').inner_text()=='$479'

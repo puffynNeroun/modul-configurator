@@ -1,0 +1,24 @@
+name: Verify MODUL
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Unit tests and syntax
+        run: |
+          node --version
+          npm test
+          for f in *.js tests/*.js; do node --check "$f"; done
+      - name: Build and verify static output
+        run: |
+          python3 build-standalone.py
+          python3 tests/build_test.py

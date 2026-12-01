@@ -1,1 +1,12 @@
-{"name":"modul-workspace-builder","private":true,"type":"module","version":"0.3.0","scripts":{"test":"node --test tests/config.test.js","dev":"python3 -m http.server 8080"}}
+{
+  "name": "modul-configurator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test tests/config.test.js",
+    "build": "python3 build-standalone.py",
+    "dev": "python3 -m http.server 8080 --bind 127.0.0.1 --directory dist"
+  }
+}

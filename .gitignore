@@ -1,0 +1,14 @@
+/dist/
+/qa/
+/node_modules/
+/.venv/
+/__pycache__/
+**/__pycache__/
+*.py[cod]
+.env
+.env.*
+*.log
+*.pem
+*.key
+.DS_Store
+Thumbs.db
