@@ -1,5 +1,7 @@
 # MODUL — Workspace Builder
 
+**Live demo:** [Open MODUL](https://modul-configurator.pages.dev/)
+
 An independent interactive product configurator for a fictional workspace brand. Explore a parametric desk in 3D, choose dimensions and finishes, add accessories, and export a configuration with its calculated price.
 
 ![MODUL desktop preview](docs/screenshots/desktop.png)
